@@ -1,1 +1,1 @@
-Welcome to the Mocking-Realm wiki!
+There are few configurations needed to start using Mocking-Realm
