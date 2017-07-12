@@ -22,8 +22,6 @@ public class TestingWithRealm extends MockRealmTester {
         MockRealm.addAnnotations( RealmAnnotation.build(Address.class)
                 .primaryField(AddressFields.ADDRESSID)
                 .indexedFields(AddressFields.NAME, AddressFields.DATEUPDATED, AddressFields.TIMESVISITED));
-
-        MapCoreModule.setApp( new TestRealmApp() );
     }
 
     @Test
