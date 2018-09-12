@@ -1,6 +1,6 @@
 It is quite simple.
 
-* Make your test to extend `MockRealmTester`
+* Make your test to extend `RealmTesterBase`
 * Include the class or classes where your realm is declared at`@PrepareForTest` annotation
 * Prepare Mocking-Realm onto the @before method
 * Provide fields with annotations as shown below. This is optional.
@@ -10,16 +10,16 @@ It is quite simple.
 
 ```Java
 @PrepareForTest({TestRealmApp.class})
-public class TestingWithRealm extends MockRealmTester {
+public class TestingWithRealm extends RealmTesterBase {
 
     @Before
     public void before() throws Exception {
 
-        MockRealm.prepare();
+        RealmTester.prepare();
 
         //please let Mocking-Realm know about your model's annotations
         //reflection doesn't allow to figure each realmModel's primary, ignored or indexed fields.
-        MockRealm.addAnnotations( RealmAnnotation.build(Address.class)
+        RealmTester.addAnnotations( RealmAnnotation.build(Address.class)
                 .primaryField(AddressFields.ADDRESSID)
                 .indexedFields(AddressFields.NAME, AddressFields.DATEUPDATED, AddressFields.TIMESVISITED));
     }
@@ -27,7 +27,7 @@ public class TestingWithRealm extends MockRealmTester {
     @Test
     public void testAddressProvider(){
         //clear the data stored before each test
-        MockRealm.clearData();
+        RealmTester.clearData();
     } 
 }
 ```
