@@ -2,7 +2,7 @@ It is quite simple.
 
 * Make your test to extend `RealmTesterBase`
 * Include the class or classes where your realm is declared at`@PrepareForTest` annotation
-* Prepare Mocking-Realm onto the @before method
+* Prepare Realm-Tester onto the @before method
 * Provide fields with annotations as shown below. This is optional.
 * Make each test method to have Mocking-Realm clear its data
 * good luck
