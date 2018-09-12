@@ -23,7 +23,7 @@ Dagger2 might have some casting exceptions with Powermock, so [I answered in sta
 @Config(constants = BuildConfig.class, sdk = 21 )
 @PowerMockIgnore({"org.mockito.*", "org.robolectric.*", "android.*"})
 @PrepareForTest({Realm.class, RealmConfiguration.class, RealmQuery.class, RealmResults.class,
-        RealmList.class, RealmCore.class, RealmObject.class, /*Dagger dependency!!!*/ RealmProvider.class})
+        RealmList.class, RealmCore.class, RealmObject.class, /*Dagger dependency!!!*/, RealmProvider.class})
 public class DaggerMockRealmTester{
 
     @Rule
@@ -35,7 +35,7 @@ public class DaggerMockRealmTester{
     @Before
     public void before() throws Exception {
 
-        MockRealm.prepare();
+        RealmTester.prepare();
         realm = Realm.getDefaultInstance();
 
         App appMocked = PowerMockito.mock(App.class);
